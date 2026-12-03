@@ -24,3 +24,11 @@ npm run preview  # serve o build
 - `/` — apresentação, sobre e competências, experiência, formação, certificações, projetos em destaque e contato
 - `/projetos` — todos os projetos com filtro por tag
 - `/projetos/:slug` — detalhe de um projeto
+
+## Apresentações estilo Behance
+
+Página em módulos de tela cheia, na identidade do cliente: `/projetos/<slug>/apresentacao`.
+
+- Modelo e tipos dos módulos: `src/data/presentation.ts` (capa, sobre, desafio, objetivos, processo, público, arquitetura, fluxo, wireframe, guia de estilo, tela em notebook, galeria, antes e depois, celular, resultados e agradecimento).
+- Exemplo completo: `src/data/presentations/aprender.ts`.
+- Para criar outra: copie o exemplo, troque `slug`, `theme` (cores e fonte do cliente) e os blocos, e registre em `src/data/presentations/index.ts`. Se o projeto também tiver estudo de caso, o botão "Ver apresentação" aparece sozinho.

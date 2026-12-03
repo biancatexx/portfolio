@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, ExternalLink } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, Presentation } from "lucide-react";
 
 import { Reveal } from "@/components/reveal";
 import { SectionTitle } from "@/components/section-title";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Project } from "@/data/profile";
+import { presentations } from "@/data/presentations";
 import { cn } from "@/lib/utils";
 import { BeforeAfter } from "./before-after";
 import { BrowserFrame } from "./browser-frame";
@@ -44,6 +45,13 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
               </Badge>
             ))}
           </div>
+          {presentations[project.slug] && (
+            <Button size="lg" variant="secondary" asChild className="mt-8">
+              <Link to={`/projetos/${project.slug}/apresentacao`}>
+                <Presentation /> Ver apresentação
+              </Link>
+            </Button>
+          )}
         </Reveal>
 
         <Reveal delay={150}>

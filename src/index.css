@@ -62,6 +62,12 @@
   section[id] {
     scroll-margin-top: 5rem;
   }
+  /* apresentações usam a fonte do cliente, não a da marca pessoal */
+  .presentation h1,
+  .presentation h2,
+  .presentation h3 {
+    font-family: inherit;
+  }
 }
 
 /*
