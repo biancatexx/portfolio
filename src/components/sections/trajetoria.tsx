@@ -1,15 +1,12 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-
 import { Reveal } from "@/components/reveal";
-import { certifications, education, experiences, services } from "@/data/profile";
+import { certifications, education, experiences } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 function Title({ children }: { children: string }) {
   return <h2 className="mb-8 text-3xl tracking-tight sm:text-4xl">{children}</h2>;
 }
 
-/** Formação, certificações, serviços e experiências, sobre o mesmo fundo creme → lilás claro. */
+/** Formação, certificações e experiências, sobre o mesmo fundo creme → lilás claro. */
 export function Trajetoria() {
   const jobs = experiences.filter((e) => e.featured);
 
@@ -45,32 +42,6 @@ export function Trajetoria() {
             ))}
           </ul>
         </Reveal>
-      </section>
-
-      <section id="servicos" className="pt-24">
-        <Reveal className="container">
-          <Title>Serviços</Title>
-        </Reveal>
-        <ul className="grid border-y border-preto/10 bg-lilas sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <li
-              key={s.title}
-              className="flex flex-col border-preto/10 [&:not(:last-child)]:border-b sm:border-r lg:[&:not(:last-child)]:border-b-0"
-            >
-              <div className="flex-1 px-8 pb-10 pt-14">
-                <h3 className="text-2xl tracking-tight">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-preto/80">{s.text}</p>
-              </div>
-              <Link
-                to="/#contato"
-                aria-label={`Saiba mais sobre ${s.title}`}
-                className="group flex items-center gap-2 border-t border-preto/10 px-8 py-5 text-sm font-bold uppercase tracking-wide transition-colors hover:bg-lilas-profundo"
-              >
-                Saiba mais <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="experiencia" className="container py-24">

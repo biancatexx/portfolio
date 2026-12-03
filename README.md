@@ -21,7 +21,7 @@ npm run preview  # serve o build
 
 ## Páginas
 
-- `/` — apresentação, sobre, formação, certificações, serviços, experiências, trabalhos independentes, estudo de caso e contato
+- `/` — apresentação, sobre, formação, certificações, experiências, serviços, trabalhos independentes, estudo de caso e contato
 - `/projetos` — todos os projetos com filtro por tag
 - `/projetos/:slug` — detalhe de um projeto
 

@@ -36,7 +36,13 @@ export function Hero() {
       <div className="container flex flex-col items-center pb-20 pt-10 text-center sm:pt-14">
         <Reveal>
           <h1 className="text-5xl leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-            Eu sou <span className="text-malva">Bianca,</span>
+            Eu sou <span className="relative isolate inline-block">
+              <span
+                className="absolute inset-x-0 bottom-[0.12em] -z-10 h-[0.24em] rounded-sm bg-lilas-profundo"
+                aria-hidden="true"
+              />
+              Bianca,
+            </span>
             <br />
             {profile.role}
           </h1>

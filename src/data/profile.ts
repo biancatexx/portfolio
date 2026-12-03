@@ -32,8 +32,11 @@ export type Education = {
 };
 
 export type Service = {
+  icon: "ux" | "web" | "code" | "marketing";
   title: string;
   text: string;
+  /** O que entra no serviço. */
+  items: string[];
 };
 
 export type Project = {
@@ -96,10 +99,30 @@ export const marquee = [
 ];
 
 export const services: Service[] = [
-  { title: "UI/UX", text: "Pesquisa, fluxos e telas navegáveis, desenhadas para quem vai usar." },
-  { title: "Web Design", text: "Sites e páginas com identidade, claros e fáceis de entender." },
-  { title: "Front-end", text: "Interfaces implementadas com fidelidade ao design." },
-  { title: "Marketing Digital", text: "Presença online com SEO e tráfego pago para o site ser encontrado." },
+  {
+    icon: "ux",
+    title: "UI/UX",
+    text: "Pesquisa, fluxos e telas navegáveis, desenhadas para quem vai usar.",
+    items: ["Pesquisa de usuário", "Arquitetura da informação", "Protótipos navegáveis"],
+  },
+  {
+    icon: "web",
+    title: "Web Design",
+    text: "Sites e páginas com identidade, claros e fáceis de entender.",
+    items: ["Design de interface", "Sites e páginas", "Design systems"],
+  },
+  {
+    icon: "code",
+    title: "Front-end",
+    text: "Interfaces implementadas com fidelidade ao design.",
+    items: ["Desenvolvimento de sites", "Sistemas web"],
+  },
+  {
+    icon: "marketing",
+    title: "Marketing Digital",
+    text: "Presença online com SEO e tráfego pago para o site ser encontrado.",
+    items: ["SEO", "Google Ads", "Google Analytics"],
+  },
 ];
 
 // [EDITAR] confira: um dos nomes não ficou legível no modelo
