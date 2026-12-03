@@ -5,7 +5,7 @@ import { SectionTitle } from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/profile";
 
-export default function Projects() {
+export default function Projetos() {
   const tags = useMemo(() => Array.from(new Set(projects.flatMap((p) => p.tags))).sort(), []);
   const [active, setActive] = useState<string | null>(null);
   const visible = active ? projects.filter((p) => p.tags.includes(active)) : projects;
@@ -16,7 +16,7 @@ export default function Projects() {
         <SectionTitle
           eyebrow="Portfólio"
           title="Todos os projetos"
-          description="Uma seleção de trabalhos que desenvolvi. Clique em um projeto para ver os detalhes."
+          description="Uma seleção de trabalhos que desenvolvi."
         />
 
         <div className="mb-8 flex flex-wrap gap-2">

@@ -4,42 +4,44 @@
 
 /*
  * Identidade visual Bianca Teixeira. Valores em HSL: matiz saturação luminosidade.
- *   Marinho     #14213D  221 51% 16%
- *   Céu         #A9C8F0  214 70% 80%
- *   Rosa        #F28CA8  344 80% 75%
- *   Rosa claro  #FCE3E9  346 80% 94%
- *   Papel       #F7F8FC  228 45% 98%
- * Proporção: 60% papel, 25% marinho, 10% céu, 5% rosas.
- * Rosa e céu são apoio: nunca use como cor de texto sobre fundo claro.
+ *   Preto           #101111
+ *   Lilás           #F2D3EC
+ *   Lilás profundo  #E3B4DA
+ *   Lilás claro     #F8E8F4
+ *   Creme           #F2F3EB
+ *   Malva           #6F3C69  (texto de destaque sobre fundo claro)
+ * Proporção: 60% creme, 25% preto, 10% lilás, 5% lilás profundo.
+ * Lilases são apoio: nunca use como cor de texto sobre fundo claro.
  */
 @layer base {
   :root {
-    --marinho: 221 51% 16%;
-    --ceu: 214 70% 80%;
-    --rosa: 344 80% 75%;
-    --rosa-claro: 346 80% 94%;
-    --papel: 228 45% 98%;
+    --preto: 180 3% 6.5%;
+    --lilas: 311.6 54.4% 88.8%;
+    --lilas-profundo: 311.5 45.6% 79.8%;
+    --lilas-claro: 315 53.3% 94.1%;
+    --creme: 67.5 25% 93.7%;
+    --malva: 307.1 29.8% 33.5%;
 
-    --background: var(--papel);
-    --foreground: var(--marinho);
+    --background: var(--creme);
+    --foreground: var(--preto);
     --card: 0 0% 100%;
-    --card-foreground: var(--marinho);
+    --card-foreground: var(--preto);
     --popover: 0 0% 100%;
-    --popover-foreground: var(--marinho);
-    --primary: var(--marinho);
+    --popover-foreground: var(--preto);
+    --primary: var(--preto);
     --primary-foreground: 0 0% 100%;
-    --secondary: var(--ceu);
-    --secondary-foreground: var(--marinho);
-    --muted: 228 30% 94%;
-    --muted-foreground: 221 18% 38%;
-    --accent: var(--rosa-claro);
-    --accent-foreground: var(--marinho);
+    --secondary: var(--lilas);
+    --secondary-foreground: var(--preto);
+    --muted: 67 18% 90%;
+    --muted-foreground: 70 3% 33%;
+    --accent: var(--lilas-claro);
+    --accent-foreground: var(--preto);
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 225 25% 87%;
-    --input: 225 25% 87%;
-    --ring: var(--marinho);
-    --radius: 0.75rem;
+    --border: 67 14% 84%;
+    --input: 67 14% 78%;
+    --ring: var(--preto);
+    --radius: 0.875rem;
   }
 }
 
@@ -60,7 +62,7 @@
     font-weight: 700;
   }
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 0;
   }
   /* apresentações usam a fonte do cliente, não a da marca pessoal */
   .presentation h1,
@@ -75,60 +77,72 @@
  * de desenvolvimento não recarregar o tailwind.config.ts.
  */
 @layer utilities {
-  .bg-marinho {
-    background-color: hsl(var(--marinho));
+  .bg-preto {
+    background-color: hsl(var(--preto));
   }
-  .text-marinho {
-    color: hsl(var(--marinho));
+  .text-preto {
+    color: hsl(var(--preto));
   }
-  .border-marinho {
-    border-color: hsl(var(--marinho));
+  .border-preto {
+    border-color: hsl(var(--preto));
   }
-  .bg-ceu {
-    background-color: hsl(var(--ceu));
+  .text-malva {
+    color: hsl(var(--malva));
   }
-  .bg-rosa {
-    background-color: hsl(var(--rosa));
+  .bg-malva {
+    background-color: hsl(var(--malva));
   }
-  .bg-rosa-claro {
-    background-color: hsl(var(--rosa-claro));
+  .border-malva {
+    border-color: hsl(var(--malva));
   }
-  .bg-papel {
-    background-color: hsl(var(--papel));
+  .text-lilas {
+    color: hsl(var(--lilas));
+  }
+  .bg-lilas {
+    background-color: hsl(var(--lilas));
+  }
+  .bg-lilas-profundo {
+    background-color: hsl(var(--lilas-profundo));
+  }
+  .bg-lilas-claro {
+    background-color: hsl(var(--lilas-claro));
+  }
+  .bg-creme {
+    background-color: hsl(var(--creme));
   }
   .font-display {
     font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
   }
 
-  /* fundo do topo */
-  .hero-dots {
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  /* fundo do modelo: creme que vai virando lilás claro */
+  .bg-creme-lilas {
+    background-image: linear-gradient(160deg, hsl(var(--creme)) 35%, hsl(var(--lilas-claro)) 100%);
   }
-  .animate-float {
-    animation: float 7s ease-in-out infinite;
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
   }
-  .animate-float-delayed {
-    animation: float 9s ease-in-out -3s infinite;
+  .animate-marquee:hover {
+    animation-play-state: paused;
   }
-  .animate-float-slow {
-    animation: float 14s ease-in-out infinite;
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .animate-float,
-    .animate-float-delayed,
-    .animate-float-slow {
+    .animate-marquee,
+    .animate-twinkle {
       animation: none;
     }
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
+}
+
+@keyframes twinkle {
   50% {
-    transform: translateY(-14px);
+    transform: scale(0.8) rotate(12deg);
   }
 }

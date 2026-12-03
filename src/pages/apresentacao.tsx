@@ -4,10 +4,10 @@ import { ArrowLeft } from "lucide-react";
 
 import { PresentationBlock } from "@/components/presentation/blocks";
 import { presentations } from "@/data/presentations";
-import NotFound from "./not-found";
+import NaoEncontrada from "./nao-encontrada";
 
 /** Página de apresentação estilo Behance: módulos em tela cheia, na identidade do cliente. */
-export default function PresentationPage() {
+export default function Apresentacao() {
   const { slug } = useParams();
   const p = slug ? presentations[slug] : undefined;
 
@@ -21,7 +21,7 @@ export default function PresentationPage() {
     return () => link.remove();
   }, [p]);
 
-  if (!p) return <NotFound />;
+  if (!p) return <NaoEncontrada />;
 
   const style = {
     "--p-primary": p.theme.primary,

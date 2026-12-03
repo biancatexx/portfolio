@@ -1,16 +1,16 @@
-import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
-import { ExperienceSection } from "@/components/sections/experience";
-import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
+import { Sobre } from "@/components/sections/sobre";
+import { Trabalhos } from "@/components/sections/trabalhos";
+import { Trajetoria } from "@/components/sections/trajetoria";
 
-export default function Home() {
+export default function Inicio() {
   return (
     <>
       <Hero />
-      <About />
-      <ExperienceSection />
-      <FeaturedProjects />
+      <Sobre />
+      <Trajetoria />
+      <Trabalhos />
       <Contact />
     </>
   );

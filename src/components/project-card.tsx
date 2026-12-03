@@ -2,59 +2,53 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 import { LogoMark } from "@/components/logo";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Project } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
-// capas alternadas nas cores de apoio da marca (texto sempre marinho)
-const covers = ["bg-ceu", "bg-rosa-claro", "bg-marinho text-white"];
+// fundos alternados nas cores da marca (texto sempre preto)
+const tones = ["bg-lilas", "bg-creme", "bg-lilas-claro", "bg-lilas-profundo"];
 
+/** Card do modelo: fundo colorido, tela no meio, título embaixo e selo no canto. */
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  return (
-    <Link to={`/projetos/${project.slug}`} className="group block h-full">
-      <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-marinho">
+  const card = (
+    <div
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-preto/10 p-5 text-preto",
+        tones[index % tones.length],
+      )}
+    >
+      <div className="mx-auto mt-8 aspect-[4/3] w-[76%] overflow-hidden rounded-lg bg-white/70">
         {project.cover ? (
-          <div className="relative aspect-[4/3] overflow-hidden border-b bg-ceu">
-            <img
-              src={project.cover}
-              alt={project.title}
-              className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-            />
-            {project.caseStudy && (
-              <span className="absolute left-4 top-4 rounded-full bg-rosa-claro px-3 py-1 text-xs font-bold text-marinho">
-                Estudo de caso
-              </span>
-            )}
-          </div>
+          <img
+            src={project.cover}
+            alt={`Tela do projeto ${project.title}`}
+            className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
         ) : (
-          <div className={cn("relative aspect-[4/3] overflow-hidden", covers[index % covers.length])}>
-            <div className="absolute inset-0 flex items-end justify-between p-6 transition-transform duration-500 group-hover:scale-105">
-              <span className="font-display text-6xl font-bold leading-none opacity-90">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <LogoMark className="h-12 opacity-90" />
-            </div>
+          <div className="flex h-full items-center justify-center">
+            <LogoMark className="h-12 opacity-20" />
           </div>
         )}
-        <CardHeader>
-          <CardTitle className="flex items-start justify-between gap-2">
-            {project.title}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:border-marinho group-hover:bg-marinho group-hover:text-white">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </CardTitle>
-          <CardDescription>{project.summary}</CardDescription>
-        </CardHeader>
-        <CardContent className="mt-auto flex flex-wrap gap-2">
-          {project.tags.map((t) => (
-            <Badge key={t} variant="outline">
-              {t}
-            </Badge>
-          ))}
-        </CardContent>
-      </Card>
+      </div>
+      <span className="absolute right-4 top-4 rounded-full bg-preto px-3 py-1.5 text-xs font-bold text-white">
+        {project.comingSoon ? (
+          "Em breve"
+        ) : (
+          <span className="flex items-center gap-1">
+            {project.caseStudy ? "Estudo de caso" : "Ver projeto"} <ArrowUpRight className="h-3.5 w-3.5" />
+          </span>
+        )}
+      </span>
+      <h3 className="mt-6 text-2xl leading-tight tracking-tight">{project.title}</h3>
+      {!project.comingSoon && <p className="mt-2">{project.summary}</p>}
+    </div>
+  );
+
+  if (project.comingSoon) return card;
+  return (
+    <Link to={`/projetos/${project.slug}`} className="block h-full rounded-2xl">
+      {card}
     </Link>
   );
 }

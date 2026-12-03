@@ -1,22 +1,22 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/layout/layout";
-import Home from "@/pages/home";
-import NotFound from "@/pages/not-found";
-import PresentationPage from "@/pages/presentation";
-import ProjectDetail from "@/pages/project-detail";
-import Projects from "@/pages/projects";
+import Inicio from "@/pages/inicio";
+import NaoEncontrada from "@/pages/nao-encontrada";
+import Apresentacao from "@/pages/apresentacao";
+import DetalheProjeto from "@/pages/detalhe-projeto";
+import Projetos from "@/pages/projetos";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="projetos" element={<Projects />} />
-          <Route path="projetos/:slug" element={<ProjectDetail />} />
-          <Route path="projetos/:slug/apresentacao" element={<PresentationPage />} />
-          <Route path="*" element={<NotFound />} />
+          <Route index element={<Inicio />} />
+          <Route path="projetos" element={<Projetos />} />
+          <Route path="projetos/:slug" element={<DetalheProjeto />} />
+          <Route path="projetos/:slug/apresentacao" element={<Apresentacao />} />
+          <Route path="*" element={<NaoEncontrada />} />
         </Route>
       </Routes>
     </BrowserRouter>

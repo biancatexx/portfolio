@@ -5,16 +5,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        // marinho com texto branco
+        // preto com texto branco
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        // céu com texto marinho
+        // lilás com texto preto
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        // rosa com texto marinho (usar sobre fundo marinho)
-        rosa: "bg-rosa text-marinho hover:bg-rosa/90",
+        // lilas-profundo com texto preto (usar sobre fundo preto)
+        "lilas-profundo": "bg-lilas-profundo text-preto hover:bg-lilas-profundo/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",

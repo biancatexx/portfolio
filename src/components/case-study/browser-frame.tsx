@@ -14,17 +14,17 @@ export function BrowserFrame({
 }) {
   if (mobile) {
     return (
-      <div className={cn("mx-auto w-full max-w-[280px] rounded-[2rem] border-[6px] border-marinho bg-marinho", className)}>
+      <div className={cn("mx-auto w-full max-w-[280px] rounded-[2rem] border-[6px] border-preto bg-preto", className)}>
         <div className="overflow-hidden rounded-[1.5rem] bg-white">{children}</div>
       </div>
     );
   }
   return (
     <div className={cn("overflow-hidden rounded-lg border bg-white", className)}>
-      <div className="flex h-8 items-center gap-1.5 border-b bg-papel px-3" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-rosa" />
-        <span className="h-2.5 w-2.5 rounded-full bg-ceu" />
-        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "hsl(var(--marinho) / 0.2)" }} />
+      <div className="flex h-8 items-center gap-1.5 border-b bg-creme px-3" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-lilas-profundo" />
+        <span className="h-2.5 w-2.5 rounded-full bg-lilas" />
+        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "hsl(var(--preto) / 0.2)" }} />
       </div>
       {children}
     </div>

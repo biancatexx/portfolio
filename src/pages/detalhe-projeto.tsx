@@ -2,16 +2,17 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 
 import { CaseStudyView } from "@/components/case-study/case-study-view";
+import { LogoMark } from "@/components/logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/profile";
-import NotFound from "./not-found";
+import NaoEncontrada from "./nao-encontrada";
 
-export default function ProjectDetail() {
+export default function DetalheProjeto() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
 
-  if (!project) return <NotFound />;
+  if (!project) return <NaoEncontrada />;
   if (project.caseStudy) return <CaseStudyView project={{ ...project, caseStudy: project.caseStudy }} />;
 
   return (
@@ -34,7 +35,9 @@ export default function ProjectDetail() {
           ))}
         </div>
 
-        <div className="my-10 aspect-video rounded-lg border bg-secondary" />
+        <div className="my-10 flex aspect-video items-center justify-center rounded-lg bg-lilas">
+          <LogoMark className="h-24" />
+        </div>
 
         <p className="whitespace-pre-line text-lg leading-relaxed">{project.description}</p>
 

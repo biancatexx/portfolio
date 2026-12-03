@@ -7,17 +7,17 @@ import { navLinks } from "./header";
 
 export function Footer() {
   return (
-    <footer className="bg-marinho text-white">
-      <div className="container border-t border-white/15 py-12">
+    <footer className="bg-preto text-white">
+      <div className="container py-14">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <Logo />
-            <p className="mt-4 text-sm text-white/75">{profile.tagline} UX/UI Design, front-end e design systems.</p>
+            <p className="mt-4 text-sm text-white/75">{profile.tagline}</p>
           </div>
 
           <nav className="flex flex-col gap-3 text-sm">
             <p className="font-bold">Navegação</p>
-            {[...navLinks, { to: "/#contato", label: "Contato" }].map((l) => (
+            {navLinks.map((l) => (
               <Link key={l.to} to={l.to} className="text-white/75 transition-colors hover:text-white">
                 {l.label}
               </Link>

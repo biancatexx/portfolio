@@ -16,10 +16,12 @@ export default {
       },
       colors: {
         // cores da marca (ver src/index.css)
-        marinho: "hsl(var(--marinho))",
-        ceu: "hsl(var(--ceu))",
-        rosa: { DEFAULT: "hsl(var(--rosa))", claro: "hsl(var(--rosa-claro))" },
-        papel: "hsl(var(--papel))",
+        preto: "hsl(var(--preto))",
+        lilas: "hsl(var(--lilas))",
+        "lilas-profundo": "hsl(var(--lilas-profundo))",
+        "lilas-claro": "hsl(var(--lilas-claro))",
+        malva: "hsl(var(--malva))",
+        creme: "hsl(var(--creme))",
 
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

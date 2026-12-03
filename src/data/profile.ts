@@ -17,21 +17,23 @@ export type Experience = {
   role: string;
   company: string;
   period: string;
+  /** Aparece na linha do tempo da home. */
+  featured?: boolean;
   location?: string;
   description: string;
   highlights: string[];
 };
 
 export type Education = {
+  degree: string;
   course: string;
   institution: string;
   period: string;
 };
 
-export type Certification = {
-  name: string;
-  issuer: string;
-  date: string;
+export type Service = {
+  title: string;
+  text: string;
 };
 
 export type Project = {
@@ -40,6 +42,10 @@ export type Project = {
   summary: string;
   description: string;
   tags: string[];
+  /** Trabalho independente (aparece na seção própria da home). */
+  independent?: boolean;
+  /** Ainda sem conteúdo: o card aparece sem link, com o aviso "Em breve". */
+  comingSoon?: boolean;
   link?: string;
   repo?: string;
   /** Imagem da capa no card (opcional; sem ela, o card usa uma capa colorida). */
@@ -67,14 +73,12 @@ export type CaseStudy = {
 
 export const profile = {
   name: "Bianca Teixeira",
-  role: "UX/UI Designer · Front-end",
+  role: "Web Designer",
   location: "Fortaleza, Ceará, Brasil",
   tagline: "Do desenho ao código.",
-  headline: "Experiências digitais, do desenho ao código.",
-  about: [
-    "Me empenho em estar sempre envolvida em projetos que possam trazer mudanças e inovação. Estou em constante busca de coisas que me façam repensar minhas certezas e me impulsionem a explorar novas possibilidades.",
-    "Sou UX/UI Designer desde 2018, formada em Sistemas para Internet e pós-graduada em Experiência do Usuário. Comecei desenvolvendo sites e sistemas web, e hoje levo essa base técnica para o design: pesquisa de usuário, arquitetura da informação e interfaces pensadas para serem construídas.",
-  ],
+  about:
+    "Oi! Sou Bianca, Web Designer em Fortaleza. Meu ponto forte é projetar telas, e gosto de acompanhar o projeto até o front-end. Participo da definição do produto, converso com usuários e uso o retorno deles para melhorar o que já está no ar. Vamos criar algo incrível juntos?",
+  photo: "", // [EDITAR] ex.: "/foto.png" em public/ (vazio = mostra o símbolo da marca no arco)
   email: "", // [EDITAR] ex.: "contato@seudominio.com" (vazio = não aparece)
   whatsapp: "", // [EDITAR] só números com DDI e DDD, ex.: "5585999999999" (vazio = não aparece)
   resumeUrl: "", // [EDITAR] link para o currículo em PDF (vazio = botão escondido)
@@ -82,49 +86,48 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/biancatex/", icon: "linkedin" },
     // { label: "GitHub", href: "https://github.com/seu-usuario", icon: "github" }, // [EDITAR]
   ] satisfies SocialLink[],
-  stats: [
-    { value: "8+", label: "anos com UX/UI" },
-    { value: "11", label: "certificações" },
-    { value: "3", label: "empresas" },
-  ],
 };
 
-export const skills: { group: string; items: string[] }[] = [
-  {
-    group: "UX / UI",
-    items: [
-      "Design de experiência do usuário (UX)",
-      "Design de interface (UI)",
-      "Pesquisa de usuário",
-      "Arquitetura da informação",
-      "Protótipos navegáveis",
-      "Design systems",
-    ],
-  },
-  { group: "Front-end", items: ["Desenvolvimento de sites", "Sistemas web"] }, // [EDITAR] tecnologias (HTML, CSS, JS, React...)
-  { group: "Métodos e marketing", items: ["Scrum", "SEO", "Google Ads", "Google Analytics"] },
+/** Frases da faixa que passa abaixo do topo. */
+export const marquee = [
+  "Experiência digital para o seu negócio",
+  "Design que conecta, experiência que transforma",
+  "Design estratégico para o seu produto digital",
 ];
+
+export const services: Service[] = [
+  { title: "UI/UX", text: "Pesquisa, fluxos e telas navegáveis, desenhadas para quem vai usar." },
+  { title: "Web Design", text: "Sites e páginas com identidade, claros e fáceis de entender." },
+  { title: "Front-end", text: "Interfaces implementadas com fidelidade ao design." },
+  { title: "Marketing Digital", text: "Presença online com SEO e tráfego pago para o site ser encontrado." },
+];
+
+// [EDITAR] confira: um dos nomes não ficou legível no modelo
+export const tools = ["Adobe XD", "Figma", "Notion"];
 
 export const experiences: Experience[] = [
   {
-    role: "UX / UI Designer",
-    company: "Grupo Educacional Aqui Você Pode",
-    period: "fev. 2020 - atual",
+    role: "UX/UI Designer",
+    company: "Grupo AVP",
+    period: "2020 — hoje",
+    featured: true,
     location: "Tempo integral",
     description: "Design de experiência do usuário (UX) e de interfaces para os produtos digitais do grupo.",
     highlights: [], // [EDITAR] principais entregas e resultados
   },
   {
-    role: "UX / UI Designer",
+    role: "UX/UI Designer",
     company: "SuperAvaliação",
-    period: "mar. 2018 - nov. 2019",
+    period: "2018 — 2019",
+    featured: true,
     description: "Design de experiência do usuário (UX).",
     highlights: ["Pesquisa de usuário", "Arquitetura de informações"],
   },
   {
     role: "Desenvolvedora Web",
     company: "SuperAvaliação",
-    period: "ago. 2017 - mar. 2018",
+    period: "2017 — 2018",
+    featured: true,
     description: "Desenvolvimento web com foco na experiência do usuário.",
     highlights: ["Desenvolvimento de sites", "Desenvolvimento de sistema web de leilão de veículos"],
   },
@@ -149,27 +152,41 @@ export const experiences: Experience[] = [
   },
 ];
 
-// [EDITAR] o LinkedIn lista 4 formações; o PDF mostrou só estas 2
 export const education: Education[] = [
-  {
-    course: "Pós-graduação Lato Sensu em Experiência do Usuário (UX)",
-    institution: "Anhanguera Educacional",
-    period: "abr. 2024 - out. 2024",
-  },
-  {
-    course: "Graduação Tecnológica em Sistemas para Internet",
-    institution: "UNIGRANDE - Centro Universitário da Grande Fortaleza",
-    period: "ago. 2016 - dez. 2023",
-  },
+  { degree: "Pós", course: "em Experiência do Usuário - UX", institution: "Anhanguera", period: "2024" },
+  { degree: "Graduação", course: "em Sistemas para Internet", institution: "UniGrande", period: "2023" },
 ];
 
-// [EDITAR] o LinkedIn lista 11 certificações; o PDF mostrou só estas 2
-export const certifications: Certification[] = [
-  { name: "SEO para Iniciantes", issuer: "Mirago Marketing Digital", date: "jan. 2024" },
-  { name: "Arquitetura da informação e Projeto de sistemas", issuer: "TIM Brasil", date: "ago. 2019" },
+// [EDITAR] nomes lidos do modelo em baixa resolução: confira a grafia
+export const certifications = [
+  "PHP Developer",
+  "Adobe XD",
+  "Design Gráfico",
+  "Tráfego Pago",
+  "Design App",
+  "SEO",
+  "PhoneGap",
+  "JavaScript Developer",
+  "HTML & CSS",
+  "Arquitetura da informação e Projeto de sistemas",
+  "UX e UI Design",
+  "DevOps & Agile Culture",
+  "Big Data & Analytics",
+  "Design Thinking",
 ];
 
-// [EDITAR] seus projetos (estes ainda são exemplos)
+/** Cria um trabalho independente ainda sem conteúdo. */
+const independente = (slug: string, title: string): Project => ({
+  slug,
+  title,
+  summary: "Estudo de caso em breve.",
+  description: "",
+  tags: ["Trabalho independente"],
+  independent: true,
+  comingSoon: true,
+});
+
+// [EDITAR] complete os trabalhos independentes; dois cards do modelo estavam encobertos
 export const projects: Project[] = [
   {
     slug: "instituto-aprender",
@@ -182,20 +199,8 @@ export const projects: Project[] = [
     cover: "/projetos/aprender/depois-cursos.jpg",
     caseStudy: aprender,
   },
-  {
-    slug: "projeto-dois",
-    title: "Projeto Dois",
-    summary: "Uma frase curta explicando o que o projeto resolve.",
-    description:
-      "Descrição completa do projeto: o problema, o que você fez, as decisões e o resultado alcançado.",
-    tags: ["UI", "Design System"],
-  },
-  {
-    slug: "projeto-tres",
-    title: "Projeto Três",
-    summary: "Uma frase curta explicando o que o projeto resolve.",
-    description:
-      "Descrição completa do projeto: o problema, o que você fez, as decisões e o resultado alcançado.",
-    tags: ["Front-end", "Web"],
-  },
+  independente("rosangela-depilacao", "Rosangela Depilação"),
+  independente("digicar", "Digicar"),
+  independente("superavaliacao", "SuperAvaliação"),
+  independente("proterede", "Proterede"),
 ];

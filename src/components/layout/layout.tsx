@@ -6,7 +6,7 @@ import { Header } from "./header";
 
 /** Rola até a âncora (#secao) ou para o topo ao trocar de rota. */
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -14,14 +14,14 @@ function ScrollManager() {
     } else {
       window.scrollTo({ top: 0 });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <ScrollManager />
       <Header />
       <main className="flex-1">

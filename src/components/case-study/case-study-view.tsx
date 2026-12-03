@@ -33,7 +33,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
 
         <Reveal>
           <p className="mb-4 flex items-center gap-2 text-sm font-bold">
-            <span className="h-3 w-3 rounded-sm bg-rosa" aria-hidden="true" />
+            <span className="h-3 w-3 rounded-sm bg-lilas-profundo" aria-hidden="true" />
             Estudo de caso
           </p>
           <h1 className="max-w-4xl text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
@@ -136,11 +136,11 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
       </section>
 
       {/* Processo */}
-      <section className="bg-marinho py-20 text-white">
+      <section className="bg-preto py-20 text-white">
         <div className="container">
           <Reveal>
             <p className="mb-3 flex items-center gap-2 text-sm font-bold">
-              <span className="h-3 w-3 rounded-sm bg-rosa" aria-hidden="true" />
+              <span className="h-3 w-3 rounded-sm bg-lilas-profundo" aria-hidden="true" />
               Processo
             </p>
             <h2 className="max-w-2xl text-3xl tracking-tight sm:text-4xl">Do desenho ao código</h2>
@@ -149,7 +149,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
             {cs.process.map((step, i) => (
               <Reveal key={step.title} delay={i * 100}>
                 <li className="border-t border-white/20 pt-5">
-                  <span className="font-display text-4xl font-bold text-rosa">{i + 1}</span>
+                  <span className="font-display text-4xl font-bold text-lilas-profundo">{i + 1}</span>
                   <h3 className="mt-3 text-lg">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/75">{step.text}</p>
                 </li>
@@ -175,7 +175,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
                 key={s.title}
                 className={cn(
                   "grid items-center gap-10",
-                  s.mobile ? "lg:grid-cols-[1fr_1fr]" : "lg:grid-cols-[1fr_2fr]",
+                  s.mobile ? "lg:grid-cols-2" : i % 2 === 1 ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1fr_2fr]",
                 )}
               >
                 <Reveal from={i % 2 === 0 ? "left" : "right"} className={cn(i % 2 === 1 && "lg:order-2")}>
@@ -190,8 +190,8 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
                     s.mobile ? (
                       <div className="grid grid-cols-2 gap-4 sm:gap-8">
                         {[
-                          { src: s.before, label: "Antes", cls: "bg-marinho text-white" },
-                          { src: s.after, label: "Depois", cls: "bg-rosa text-marinho" },
+                          { src: s.before, label: "Antes", cls: "bg-preto text-white" },
+                          { src: s.after, label: "Depois", cls: "bg-lilas-profundo text-preto" },
                         ].map((m) => (
                           <figure key={m.label} className="text-center">
                             <BrowserFrame mobile>
@@ -252,7 +252,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cs.results.map((r, i) => (
               <Reveal key={r.label} delay={i * 100} className="h-full">
-                <div className="h-full rounded-lg bg-rosa-claro p-6">
+                <div className="h-full rounded-lg bg-lilas-claro p-6">
                   <p className="font-display text-4xl font-bold">{r.value}</p>
                   <p className="mt-2 text-sm">{r.label}</p>
                 </div>
@@ -266,7 +266,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
               <ul className="space-y-3">
                 {cs.extras.map((e) => (
                   <li key={e} className="flex gap-3">
-                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-rosa" aria-hidden="true" />
+                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-lilas-profundo" aria-hidden="true" />
                     {e}
                   </li>
                 ))}
@@ -276,7 +276,7 @@ export function CaseStudyView({ project }: { project: Project & { caseStudy: Non
               <h3 className="mb-5 text-2xl tracking-tight">O que aprendi</h3>
               <ul className="space-y-4">
                 {cs.learnings.map((l) => (
-                  <li key={l} className="border-l-2 border-marinho pl-4 text-muted-foreground">
+                  <li key={l} className="border-l-2 border-preto pl-4 text-muted-foreground">
                     {l}
                   </li>
                 ))}

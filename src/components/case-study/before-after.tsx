@@ -19,16 +19,16 @@ export function BeforeAfter({ before, after, alt }: { before: string; after: str
         draggable={false}
       />
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-marinho px-2.5 py-1 text-xs font-bold text-white">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-preto px-2.5 py-1 text-xs font-bold text-white">
         Antes
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-rosa px-2.5 py-1 text-xs font-bold text-marinho">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-lilas-profundo px-2.5 py-1 text-xs font-bold text-preto">
         Depois
       </span>
 
       <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }} aria-hidden="true">
-        <div className="absolute inset-y-0 -left-px w-0.5 bg-marinho" />
-        <div className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-marinho text-white">
+        <div className="absolute inset-y-0 -left-px w-0.5 bg-preto" />
+        <div className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-preto text-white">
           <ChevronsLeftRight className="h-5 w-5" />
         </div>
       </div>

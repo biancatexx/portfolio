@@ -11,7 +11,7 @@ export function SectionTitle({
     <div className="mb-10 max-w-2xl">
       {eyebrow && (
         <p className="mb-3 flex items-center gap-2 text-sm font-bold">
-          <span className="h-3 w-3 rounded-sm bg-rosa" aria-hidden="true" />
+          <span className="h-3 w-3 rounded-sm bg-lilas-profundo" aria-hidden="true" />
           {eyebrow}
         </p>
       )}

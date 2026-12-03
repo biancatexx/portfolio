@@ -1,92 +1,98 @@
-import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
-
-import { HeroBackdrop } from "@/components/hero-backdrop";
+import { LogoMark } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
-import { SocialIcon } from "@/components/social-icon";
-import { Button } from "@/components/ui/button";
-import { profile } from "@/data/profile";
+import { Sparkle } from "@/components/sparkle";
+import { marquee, profile } from "@/data/profile";
+
+function Marquee() {
+  // a lista é repetida em duas metades iguais para o movimento não ter emenda
+  const half = [...marquee, ...marquee];
+  return (
+    <div className="overflow-hidden bg-lilas py-3.5 text-preto">
+      <div className="animate-marquee flex w-max">
+        {[0, 1].map((n) => (
+          <ul key={n} aria-hidden={n === 1} className="flex shrink-0">
+            {half.map((text, i) => (
+              <li
+                key={i}
+                aria-hidden={i >= marquee.length}
+                className="flex items-center gap-8 pr-8 text-sm font-medium uppercase tracking-wide"
+              >
+                {text}
+                <span className="h-2 w-2 rounded-full bg-preto" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
-  return (
-    <section className="relative isolate overflow-hidden">
-      <HeroBackdrop />
-      <div className="container flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-20 text-center">
-        <Reveal>
-          <p className="mb-8 inline-flex items-center gap-2 rounded-full bg-rosa-claro px-4 py-1.5 text-sm font-medium text-marinho">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rosa" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-marinho" />
-            </span>
-            Agenda aberta para novos projetos
-          </p>
-        </Reveal>
+  const linkedin = profile.socials.find((s) => s.icon === "linkedin");
 
-        <Reveal delay={100}>
-          <h1 className="text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Olá, eu sou{" "}
-            <span className="relative isolate inline-block whitespace-nowrap">
-              <span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-sm bg-rosa sm:h-4" aria-hidden="true" />
-              {profile.name}
-            </span>
+  return (
+    <section className="overflow-hidden">
+      <div className="container flex flex-col items-center pb-20 pt-10 text-center sm:pt-14">
+        <Reveal>
+          <h1 className="text-5xl leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
+            Eu sou <span className="text-malva">Bianca,</span>
+            <br />
+            {profile.role}
           </h1>
         </Reveal>
 
-        <Reveal delay={200}>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            {profile.role}. {profile.headline}
-          </p>
-          <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4" /> {profile.location}
-          </p>
-        </Reveal>
+        <Reveal delay={150} className="w-full">
+          <div className="relative mx-auto mt-12 flex h-[19rem] w-full max-w-xl justify-center sm:h-[24rem]">
+            {/* anel inclinado, atrás do arco */}
+            <svg
+              viewBox="0 0 560 380"
+              className="absolute inset-0 h-full w-full overflow-visible text-preto"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="280"
+                cy="180"
+                rx="272"
+                ry="160"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                transform="rotate(-14 280 180)"
+              />
+            </svg>
+            <Sparkle className="animate-twinkle absolute left-0 top-6 h-9 w-9 sm:h-11 sm:w-11" />
+            <Sparkle className="animate-twinkle absolute bottom-6 right-0 h-12 w-12 sm:h-16 sm:w-16" />
 
-        <Reveal delay={300}>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button size="lg" asChild>
-              <Link to="/projetos">
-                Ver projetos <ArrowRight />
-              </Link>
-            </Button>
-            <Button size="lg" variant="secondary" asChild>
-              <Link to="/#contato">Fale comigo</Link>
-            </Button>
-            {profile.resumeUrl && (
-              <Button size="lg" variant="ghost" asChild>
-                <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
-                  <Download /> Currículo
-                </a>
-              </Button>
-            )}
-            {profile.socials.map((s) => (
-              <Button key={s.label} variant="outline" size="icon" className="h-11 w-11" asChild>
-                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
-                  <SocialIcon icon={s.icon} />
-                </a>
-              </Button>
-            ))}
+            <div className="relative flex h-full w-48 items-center justify-center overflow-hidden rounded-b-md rounded-t-full bg-lilas sm:w-72">
+              {profile.photo ? (
+                <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
+              ) : (
+                <LogoMark className="h-24 sm:h-32" />
+              )}
+            </div>
+
           </div>
         </Reveal>
 
-        <Reveal delay={400}>
-          <dl className="mt-16 grid grid-cols-3 gap-6 border-t pt-8 sm:gap-16">
-            {profile.stats.map((s) => (
-              <div key={s.label}>
-                <dt className="font-display text-4xl font-bold sm:text-5xl">{s.value}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Link
-          to="/#sobre"
-          aria-label="Rolar para Sobre"
-          className="mt-12 flex h-10 w-10 animate-bounce items-center justify-center rounded-full border text-muted-foreground transition-colors hover:text-marinho motion-reduce:animate-none"
-        >
-          <ArrowDown className="h-4 w-4" />
-        </Link>
+        {linkedin && (
+          <a
+            href={linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-10 inline-flex items-center gap-3 text-left"
+          >
+            <LogoMark className="h-7" />
+            <span className="leading-tight">
+              <span className="block font-display font-medium">{profile.name}</span>
+              <span className="block text-sm text-muted-foreground underline underline-offset-4">
+                linkedin.com/in/biancatex
+              </span>
+            </span>
+          </a>
+        )}
       </div>
+      <Marquee />
     </section>
   );
 }
