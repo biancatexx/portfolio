@@ -14,14 +14,14 @@ npm run preview  # serve o build
 ## Onde editar
 
 - **Conteúdo** (sobre, serviços, ferramentas, experiências, formação, certificações, projetos, contato): `src/data/profile.ts`. Os trechos com `[EDITAR]` ainda precisam ser preenchidos.
-- **Cores da marca**: variáveis em `src/index.css` (preto, lilás, lilás profundo, lilás claro, creme, malva). No Tailwind: `bg-preto`, `bg-lilas`, `bg-lilas-profundo`, `bg-lilas-claro`, `bg-creme`, `text-malva`.
+- **Cores da marca**: variáveis em `src/index.css` (preto, lilás, lilás profundo, lilás claro, creme). No Tailwind: `bg-preto`, `bg-lilas`, `bg-lilas-profundo`, `bg-lilas-claro`, `bg-creme`.
 - **Fontes**: Bricolage Grotesque Bold (títulos, classe `font-display`) e DM Sans (textos), carregadas em `index.html`.
 - **Logo**: `src/components/logo.tsx`. Sempre uma só cor: preto em fundo claro, branco em fundo escuro.
 - **Componentes de UI** (shadcn/ui): `src/components/ui/`. Para adicionar mais: `npx shadcn@latest add <componente>`.
 
 ## Páginas
 
-- `/` — apresentação, sobre, formação, certificações, experiências, serviços, trabalhos independentes, estudo de caso e contato
+- `/` — apresentação, sobre, formação, experiências, certificações, serviços, trabalhos independentes, estudo de caso e contato
 - `/projetos` — todos os projetos com filtro por tag
 - `/projetos/:slug` — detalhe de um projeto
 

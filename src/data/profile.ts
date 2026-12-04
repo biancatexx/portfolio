@@ -176,8 +176,8 @@ export const experiences: Experience[] = [
 ];
 
 export const education: Education[] = [
-  { degree: "Pós", course: "em Experiência do Usuário - UX", institution: "Anhanguera", period: "2024" },
-  { degree: "Graduação", course: "em Sistemas para Internet", institution: "UniGrande", period: "2023" },
+  { degree: "Pós-graduação", course: "Experiência do Usuário (UX)", institution: "Anhanguera", period: "2024" },
+  { degree: "Graduação", course: "Sistemas para Internet", institution: "UniGrande", period: "2023" },
 ];
 
 // [EDITAR] nomes lidos do modelo em baixa resolução: confira a grafia

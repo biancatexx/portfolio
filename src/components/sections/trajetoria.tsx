@@ -6,7 +6,7 @@ function Title({ children }: { children: string }) {
   return <h2 className="mb-8 text-3xl tracking-tight sm:text-4xl">{children}</h2>;
 }
 
-/** Formação, certificações e experiências, sobre o mesmo fundo creme → lilás claro. */
+/** Formação, experiências e certificações, sobre o mesmo fundo creme → lilás claro. */
 export function Trajetoria() {
   const jobs = experiences.filter((e) => e.featured);
 
@@ -16,35 +16,33 @@ export function Trajetoria() {
         <Reveal>
           <Title>Formação Acadêmica</Title>
         </Reveal>
-        <div className="grid gap-8 md:grid-cols-2">
+        <ul className="border-b border-preto">
           {education.map((ed, i) => (
-            <Reveal key={ed.course} delay={i * 120}>
-              <div className="border-l-2 border-malva pl-5">
-                <p className="font-display font-bold text-malva">{ed.period}</p>
-                <p className="mt-1 text-lg uppercase">
-                  <strong className="font-bold">{ed.degree}</strong> {ed.course}
-                </p>
-                <p className="mt-1 text-muted-foreground">{ed.institution}</p>
-              </div>
-            </Reveal>
+            <li key={ed.course} className="group border-t border-preto">
+              <Reveal delay={i * 120}>
+                <div className="grid gap-x-10 gap-y-4 py-7 md:grid-cols-[18rem_1fr_auto] md:items-center md:py-8">
+                  <p className="font-display text-2xl font-bold leading-none tracking-tight lg:text-3xl">
+                    <span className="relative isolate inline-block">
+                      <span
+                        className="absolute inset-x-0 bottom-[-0.06em] -z-10 h-[0.3em] rounded-sm bg-lilas-profundo transition-all duration-300 group-hover:h-[1.15em]"
+                        aria-hidden="true"
+                      />
+                      {ed.degree}
+                    </span>
+                  </p>
+                  <div>
+                    <h3 className="text-xl leading-tight tracking-tight">{ed.course}</h3>
+                    <p className="mt-1 text-muted-foreground">{ed.institution}</p>
+                  </div>
+                  <p className="text-muted-foreground">{ed.period}</p>
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section id="certificacoes" className="container pt-24">
-        <Reveal>
-          <Title>Certificações Extracurriculares</Title>
-          <ul className="flex max-w-4xl flex-wrap gap-3">
-            {certifications.map((c) => (
-              <li key={c} className="rounded-3xl border border-preto/50 px-5 py-2 text-sm font-medium">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
-
-      <section id="experiencia" className="container py-24">
+      <section id="experiencia" className="container pt-24">
         <Reveal>
           <Title>Experiências Profissionais</Title>
         </Reveal>
@@ -52,7 +50,7 @@ export function Trajetoria() {
           {jobs.map((job, i) => (
             <li key={`${job.company}-${job.period}`} className="relative pb-12 pl-12 last:pb-0">
               <span
-                className={cn("absolute left-0 top-1 h-5 w-5 rounded-full", i === 0 ? "bg-malva" : "bg-preto")}
+                className={cn("absolute left-0 top-1 h-5 w-5 rounded-full", i === 0 ? "bg-lilas-profundo" : "bg-preto")}
                 aria-hidden="true"
               />
               {i < jobs.length - 1 && (
@@ -72,6 +70,19 @@ export function Trajetoria() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="certificacoes" className="container py-24">
+        <Reveal>
+          <Title>Certificações Extracurriculares</Title>
+          <ul className="flex max-w-4xl flex-wrap gap-3">
+            {certifications.map((c) => (
+              <li key={c} className="rounded-3xl border border-preto/50 px-5 py-2 text-sm font-medium">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
     </div>
   );

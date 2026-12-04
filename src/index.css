@@ -9,7 +9,6 @@
  *   Lilás profundo  #E3B4DA
  *   Lilás claro     #F8E8F4
  *   Creme           #F2F3EB
- *   Malva           #6F3C69  (texto de destaque sobre fundo claro)
  * Proporção: 60% creme, 25% preto, 10% lilás, 5% lilás profundo.
  * Lilases são apoio: nunca use como cor de texto sobre fundo claro.
  */
@@ -20,7 +19,6 @@
     --lilas-profundo: 311.5 45.6% 79.8%;
     --lilas-claro: 315 53.3% 94.1%;
     --creme: 67.5 25% 93.7%;
-    --malva: 307.1 29.8% 33.5%;
 
     --background: var(--creme);
     --foreground: var(--preto);
@@ -85,15 +83,6 @@
   }
   .border-preto {
     border-color: hsl(var(--preto));
-  }
-  .text-malva {
-    color: hsl(var(--malva));
-  }
-  .bg-malva {
-    background-color: hsl(var(--malva));
-  }
-  .border-malva {
-    border-color: hsl(var(--malva));
   }
   .text-lilas {
     color: hsl(var(--lilas));

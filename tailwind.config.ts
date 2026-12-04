@@ -20,7 +20,6 @@ export default {
         lilas: "hsl(var(--lilas))",
         "lilas-profundo": "hsl(var(--lilas-profundo))",
         "lilas-claro": "hsl(var(--lilas-claro))",
-        malva: "hsl(var(--malva))",
         creme: "hsl(var(--creme))",
 
         border: "hsl(var(--border))",
