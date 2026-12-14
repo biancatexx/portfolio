@@ -53,6 +53,8 @@ export type Project = {
   repo?: string;
   /** Imagem da capa no card (opcional; sem ela, o card usa uma capa colorida). */
   cover?: string;
+  /** Mais imagens do projeto, mostradas na página dele (caminhos em public/). */
+  gallery?: string[];
   /** Estudo de caso completo (opcional; sem ele, a página mostra só a descrição). */
   caseStudy?: CaseStudy;
 };
@@ -79,8 +81,13 @@ export const profile = {
   role: "Web Designer",
   location: "Fortaleza, Ceará, Brasil",
   tagline: "Do desenho ao código.",
-  about:
-    "Oi! Sou Bianca, Web Designer em Fortaleza, apaixonada por transformar ideias em experiências digitais intuitivas e funcionais. Crio interfaces bem resolvidas, fáceis de usar e pensadas para cumprir um objetivo.  Meu trabalho vai além do layout, participo da definição do produto, procuro entender quem vai usar, desenho a solução e levo o projeto até o front-end. Assim, a ideia não se perde entre o design e o código. Vamos criar algo incrível juntos?",
+  /** Texto do "Sobre mim": cada item vira um parágrafo. */
+  about: [
+    "Oi! Sou Bianca, Web Designer, apaixonada por transformar ideias em experiências digitais intuitivas, funcionais e que geram impacto.",
+    "Estou sempre em busca de desafios que me permitam explorar ideias, experimentar soluções e evoluir profissionalmente.",
+    "Meu trabalho vai além do layout: participo da definição do produto, busco entender as necessidades de quem vai utilizá-lo, desenho soluções e acompanho sua implementação no front-end.",
+    "Vamos criar algo incrível juntos?",
+  ],
   /** Frase curta do topo. */
   intro: "Gosto de projetos que trazem mudança e inovação. Desenho a experiência e acompanho até o código.",
   photo: "/foto-polaroid.webp", // em public/, de preferência com fundo transparente (vazio = a seção Sobre fica só com o texto)
@@ -202,18 +209,18 @@ export const certifications = [
   "Design Thinking",
 ];
 
-/** Cria um trabalho independente ainda sem conteúdo. */
-const independente = (slug: string, title: string): Project => ({
+/** Cria um trabalho independente. A página dele fica em /projetos/<slug>. */
+const independente = (slug: string, title: string, tags: string[], cover?: string): Project => ({
   slug,
+  cover,
   title,
-  summary: "Estudo de caso em breve.",
-  description: "",
-  tags: ["Trabalho independente"],
+  summary: "", // [EDITAR] uma frase sobre o projeto (aparece no card e no topo da página)
+  description: "", // [EDITAR] o que foi feito, para quem e o resultado (aparece na página)
+  tags: ["Trabalho independente", ...tags],
   independent: true,
-  comingSoon: true,
 });
 
-// [EDITAR] complete os trabalhos independentes; dois cards do modelo estavam encobertos
+// [EDITAR] complete os trabalhos independentes e ajuste as tags de cada um
 export const projects: Project[] = [
   {
     slug: "instituto-aprender",
@@ -226,8 +233,8 @@ export const projects: Project[] = [
     cover: "/projetos/aprender/depois-cursos.jpg",
     caseStudy: aprender,
   },
-  independente("rosangela-depilacao", "Rosangela Depilação"),
-  independente("digicar", "Digicar"),
-  independente("superavaliacao", "SuperAvaliação"),
-  independente("proterede", "Proterede"),
+  independente("pollina", "Pollina", ["Redesign de site"], "/projetos/pollina/pollina-capa.png"),
+  independente("unigrande", "UniGrande", ["Redesign de site"], "/projetos/unigrande/capa-unigrande.png"),
+  independente("castin", "Castin", ["Redesign de site"], "/projetos/castin/capa-castin.png"),
+  independente("proterede", "Proterede", ["Redesign de site"], "/projetos/proterede/proterede-capa.png"),
 ];

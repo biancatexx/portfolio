@@ -34,7 +34,7 @@ export function Trabalhos() {
         <div className="grid gap-5 sm:grid-cols-2">
           {independent.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 120}>
-              <ProjectCard project={p} index={i} />
+              <ProjectCard project={p} />
             </Reveal>
           ))}
         </div>

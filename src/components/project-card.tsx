@@ -3,21 +3,20 @@ import { ArrowUpRight } from "lucide-react";
 
 import { LogoMark } from "@/components/logo";
 import type { Project } from "@/data/profile";
-import { cn } from "@/lib/utils";
 
-// fundos alternados nas cores da marca (texto sempre preto)
-const tones = ["bg-lilas", "bg-creme", "bg-lilas-claro", "bg-lilas-profundo"];
-
-/** Card do modelo: fundo colorido, tela no meio, título embaixo e selo no canto. */
-export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+/** Card do modelo: fundo creme, tela no meio, título embaixo e selo no canto. */
+export function ProjectCard({ project }: { project: Project }) {
+  // "Trabalho independente" já é o título da seção, então não vira tag no card
+  const allTags = project.tags.filter((t) => t !== "Trabalho independente");
+  // sem estudo de caso, o selo do canto mostra a primeira tag (ex.: "Redesign de site")
+  const tagBadge = project.caseStudy ? undefined : allTags[0];
+  const badge = project.caseStudy
+    ? "Estudo de caso"
+    : (tagBadge ?? (project.comingSoon ? "Em breve" : "Ver projeto"));
+  const tags = tagBadge ? allTags.slice(1) : allTags;
   const card = (
-    <div
-      className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-preto/10 p-5 text-preto",
-        tones[index % tones.length],
-      )}
-    >
-      <div className="mx-auto mt-8 aspect-[4/3] w-[76%] overflow-hidden rounded-lg bg-white/70">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-preto/10 bg-creme p-5 text-preto">
+      <div className="mx-auto aspect-[16/10] w-full overflow-hidden rounded-lg bg-white/70">
         {project.cover ? (
           <img
             src={project.cover}
@@ -31,17 +30,30 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </div>
         )}
       </div>
-      <span className="absolute right-4 top-4 rounded-full bg-preto px-3 py-1.5 text-xs font-bold text-white">
-        {project.comingSoon ? (
-          "Em breve"
-        ) : (
-          <span className="flex items-center gap-1">
-            {project.caseStudy ? "Estudo de caso" : "Ver projeto"} <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        )}
+      <span className="absolute right-8 top-8 z-10 rounded-full bg-preto px-3 py-1.5 text-xs font-bold text-white">
+        <span className="flex items-center gap-1">
+          {badge}
+          {!project.comingSoon && <ArrowUpRight className="h-3.5 w-3.5" />}
+        </span>
       </span>
-      <h3 className="mt-6 text-2xl leading-tight tracking-tight">{project.title}</h3>
-      {!project.comingSoon && <p className="mt-2">{project.summary}</p>}
+      <h3 className="mt-6 text-2xl leading-tight tracking-tight">
+        {project.title}
+      </h3>
+      {!project.comingSoon && project.summary && (
+        <p className="mt-2">{project.summary}</p>
+      )}
+      {tags.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {tags.map((t) => (
+            <li
+              key={t}
+              className="rounded-full border border-preto/25 bg-white/60 px-3 py-1 text-xs font-medium"
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 

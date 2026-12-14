@@ -32,7 +32,7 @@ export default function Projetos() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (
-            <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} />
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </div>
