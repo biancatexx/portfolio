@@ -80,7 +80,7 @@ export const profile = {
   location: "Fortaleza, Ceará, Brasil",
   tagline: "Do desenho ao código.",
   about:
-    "Oi! Sou Bianca, Web Designer em Fortaleza, apaixonada por transformar ideias em experiências digitais intuitivas e funcionais. Participo da definição do produto, converso com usuários e uso o retorno deles para melhorar o que já está no ar. Vamos criar algo incrível juntos?",
+    "Oi! Sou Bianca, Web Designer em Fortaleza, apaixonada por transformar ideias em experiências digitais intuitivas e funcionais. Crio interfaces bem resolvidas, fáceis de usar e pensadas para cumprir um objetivo.  Meu trabalho vai além do layout, participo da definição do produto, procuro entender quem vai usar, desenho a solução e levo o projeto até o front-end. Assim, a ideia não se perde entre o design e o código. Vamos criar algo incrível juntos?",
   /** Frase curta do topo. */
   intro: "Gosto de projetos que trazem mudança e inovação. Desenho a experiência e acompanho até o código.",
   photo: "/foto-polaroid.webp", // em public/, de preferência com fundo transparente (vazio = a seção Sobre fica só com o texto)
@@ -133,48 +133,50 @@ export const tools = ["Adobe XD", "Figma", "Notion"];
 export const experiences: Experience[] = [
   {
     role: "UX/UI Designer",
-    company: "Grupo AVP",
-    period: "2020 — hoje",
+    company: "Grupo Aqui Você Pode",
+    period: "2020 — Hoje",
     featured: true,
-    location: "Tempo integral",
-    description: "Design de experiência do usuário (UX) e de interfaces para os produtos digitais do grupo.",
-    highlights: [], // [EDITAR] principais entregas e resultados
+    location: "",
+    description: "",
+    highlights: [ ],
   },
   {
-    role: "UX/UI Designer",
-    company: "SuperAvaliação",
-    period: "2018 — 2019",
+    role: "Web Designer",
+    company: "Grupo Carmais",
+    period: "2016 — 2019",
     featured: true,
-    description: "Design de experiência do usuário (UX).",
-    highlights: ["Pesquisa de usuário", "Arquitetura de informações"],
+    description: "",
+    highlights: [],
   },
-  {
-    role: "Desenvolvedora Web",
-    company: "SuperAvaliação",
-    period: "2017 — 2018",
-    featured: true,
-    description: "Desenvolvimento web com foco na experiência do usuário.",
-    highlights: ["Desenvolvimento de sites", "Desenvolvimento de sistema web de leilão de veículos"],
-  },
-  {
-    role: "Marketing Digital",
-    company: "CARMAIS",
-    period: "fev. 2016 - jul. 2017",
-    location: "Fortaleza e Região",
-    description: "Gestão e acompanhamento de canais digitais.",
-    highlights: ["Acompanhamento de campanhas do Google Adwords", "Monitoramento de sites pelo Google Analytics"],
-  },
-  {
-    role: "Administrativo",
-    company: "CARMAIS",
-    period: "jan. 2014 - jan. 2016",
-    location: "Fortaleza e Região",
-    description: "Rotinas operacionais do segmento de seguros de veículos.",
-    highlights: [
-      "Execução de rotinas operacionais de seguros de veículos",
-      "Apoio na implantação do sistema de gestão TELEPORT",
-    ],
-  },
+  // {
+  //   role: "Desenvolvedora Web",
+  //   company: "SuperAvaliação",
+  //   period: "2017 — 2018",
+  //   featured: true,
+  //   description: "Desenvolvimento web com foco na experiência do usuário.",
+  //   highlights: ["Desenvolvimento de sites", "Desenvolvimento de sistema web de leilão de veículos"],
+  // },
+  // {
+  //   role: "Marketing Digital",
+  //   company: "CARMAIS",
+  //   period: "2016 — 2017",
+  //   featured: true,
+  //   location: "Fortaleza e Região",
+  //   description: "Gestão e acompanhamento de canais digitais.",
+  //   highlights: ["Acompanhamento de campanhas do Google Adwords", "Monitoramento de sites pelo Google Analytics"],
+  // },
+  // {
+  //   role: "Administrativo",
+  //   company: "CARMAIS",
+  //   period: "2014 — 2016",
+  //   featured: true,
+  //   location: "Fortaleza e Região",
+  //   description: "Rotinas operacionais do segmento de seguros de veículos.",
+  //   highlights: [
+  //     "Execução de rotinas operacionais de seguros de veículos",
+  //     "Apoio na implantação do sistema de gestão TELEPORT",
+  //   ],
+  // },
 ];
 
 export const education: Education[] = [

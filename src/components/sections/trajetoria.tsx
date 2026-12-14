@@ -3,7 +3,9 @@ import { certifications, education, experiences } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 function Title({ children }: { children: string }) {
-  return <h2 className="mb-8 text-3xl tracking-tight sm:text-4xl">{children}</h2>;
+  return (
+    <h2 className="mb-8 text-3xl tracking-tight sm:text-4xl">{children}</h2>
+  );
 }
 
 /** Formação, experiências e certificações, sobre o mesmo fundo creme → lilás claro. */
@@ -31,8 +33,12 @@ export function Trajetoria() {
                     </span>
                   </p>
                   <div>
-                    <h3 className="text-xl leading-tight tracking-tight">{ed.course}</h3>
-                    <p className="mt-1 text-muted-foreground">{ed.institution}</p>
+                    <h3 className="text-xl leading-tight tracking-tight">
+                      {ed.course}
+                    </h3>
+                    <p className="mt-1 text-muted-foreground">
+                      {ed.institution}
+                    </p>
                   </div>
                   <p className="text-muted-foreground">{ed.period}</p>
                 </div>
@@ -48,24 +54,48 @@ export function Trajetoria() {
         </Reveal>
         <ol>
           {jobs.map((job, i) => (
-            <li key={`${job.company}-${job.period}`} className="relative pb-12 pl-12 last:pb-0">
+            <li
+              key={`${job.company}-${job.period}`}
+              className="relative pb-12 pl-12"
+            >
               <span
-                className={cn("absolute left-0 top-1 h-5 w-5 rounded-full", i === 0 ? "bg-lilas-profundo" : "bg-preto")}
+                className={cn(
+                  "absolute left-0 top-1 h-5 w-5 rounded-full",
+                  i === 0 ? "bg-lilas-profundo" : "bg-preto",
+                )}
                 aria-hidden="true"
               />
-              {i < jobs.length - 1 && (
+              {
                 <span
                   className={cn(
                     "absolute -bottom-1 left-[9px] top-6 border-l-2 border-preto/40",
-                    job.company === jobs[i + 1].company && "border-dashed",
+                    i === 0 && "border-dashed",
                   )}
                   aria-hidden="true"
                 />
-              )}
+              }
               <Reveal from="left" delay={i * 80}>
                 <h3 className="text-xl tracking-tight">{job.company}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{job.period}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {job.period}
+                  {job.location && ` · ${job.location}`}
+                </p>
                 <p className="mt-1 font-bold">{job.role}</p>
+                <p className="mt-2 max-w-2xl text-preto/80">
+                  {job.description}
+                </p>
+                {job.highlights.length > 0 && (
+                  <ul className="mt-3 flex max-w-2xl flex-wrap gap-2">
+                    {job.highlights.map((h) => (
+                      <li
+                        key={h}
+                        className="rounded-3xl border border-preto/25 bg-lilas-claro px-3 py-1 text-xs font-medium"
+                      >
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Reveal>
             </li>
           ))}
@@ -77,7 +107,10 @@ export function Trajetoria() {
           <Title>Certificações Extracurriculares</Title>
           <ul className="flex max-w-4xl flex-wrap gap-3">
             {certifications.map((c) => (
-              <li key={c} className="rounded-3xl border border-preto/25 bg-lilas-claro px-5 py-2 text-sm font-medium">
+              <li
+                key={c}
+                className="rounded-3xl border border-preto/25 bg-lilas-claro px-5 py-2 text-sm font-medium"
+              >
                 {c}
               </li>
             ))}
