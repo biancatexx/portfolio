@@ -80,8 +80,10 @@ export const profile = {
   location: "Fortaleza, Ceará, Brasil",
   tagline: "Do desenho ao código.",
   about:
-    "Oi! Sou Bianca, Web Designer em Fortaleza. Meu ponto forte é projetar telas, e gosto de acompanhar o projeto até o front-end. Participo da definição do produto, converso com usuários e uso o retorno deles para melhorar o que já está no ar. Vamos criar algo incrível juntos?",
-  photo: "", // [EDITAR] ex.: "/foto.png" em public/ (vazio = mostra o símbolo da marca no arco)
+    "Oi! Sou Bianca, Web Designer em Fortaleza, apaixonada por transformar ideias em experiências digitais intuitivas e funcionais. Participo da definição do produto, converso com usuários e uso o retorno deles para melhorar o que já está no ar. Vamos criar algo incrível juntos?",
+  /** Frase curta do topo. */
+  intro: "Gosto de projetos que trazem mudança e inovação. Desenho a experiência e acompanho até o código.",
+  photo: "/foto-polaroid.webp", // em public/, de preferência com fundo transparente (vazio = a seção Sobre fica só com o texto)
   email: "", // [EDITAR] ex.: "contato@seudominio.com" (vazio = não aparece)
   whatsapp: "", // [EDITAR] só números com DDI e DDD, ex.: "5585999999999" (vazio = não aparece)
   resumeUrl: "", // [EDITAR] link para o currículo em PDF (vazio = botão escondido)

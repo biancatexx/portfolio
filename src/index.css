@@ -103,10 +103,6 @@
     font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
   }
 
-  /* fundo do modelo: creme que vai virando lilás claro */
-  .bg-creme-lilas {
-    background-image: linear-gradient(160deg, hsl(var(--creme)) 35%, hsl(var(--lilas-claro)) 100%);
-  }
   .animate-marquee {
     animation: marquee 40s linear infinite;
   }

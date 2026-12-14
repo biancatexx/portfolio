@@ -11,7 +11,7 @@ export function Trajetoria() {
   const jobs = experiences.filter((e) => e.featured);
 
   return (
-    <div className="bg-creme-lilas">
+    <div className="bg-creme">
       <section id="formacao" className="container pt-24">
         <Reveal>
           <Title>Formação Acadêmica</Title>
@@ -77,7 +77,7 @@ export function Trajetoria() {
           <Title>Certificações Extracurriculares</Title>
           <ul className="flex max-w-4xl flex-wrap gap-3">
             {certifications.map((c) => (
-              <li key={c} className="rounded-3xl border border-preto/50 px-5 py-2 text-sm font-medium">
+              <li key={c} className="rounded-3xl border border-preto/25 bg-lilas-claro px-5 py-2 text-sm font-medium">
                 {c}
               </li>
             ))}
