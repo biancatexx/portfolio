@@ -55,8 +55,58 @@ export type Project = {
   cover?: string;
   /** Mais imagens do projeto, mostradas na página dele (caminhos em public/). */
   gallery?: string[];
+  /** Seções do padrão de página de projeto (cada uma só aparece se for preenchida). */
+  details?: ProjectDetails;
   /** Estudo de caso completo (opcional; sem ele, a página mostra só a descrição). */
   caseStudy?: CaseStudy;
+};
+
+/** Um item do mapa do site; os filhos aparecem embaixo dele. */
+export type SitemapNode = { label: string; children?: SitemapNode[] };
+
+export type ProjectDetails = {
+  /** Ficha do projeto, no topo da página. */
+  client?: string;
+  role?: string;
+  year?: string;
+  tools?: string[];
+  /** Etapas do processo de design, na ordem. */
+  process?: { title: string; text: string }[];
+  personas?: {
+    name: string;
+    /** ex.: "38 anos · Corretora de imóveis" */
+    info: string;
+    photo?: string;
+    quote?: string;
+    bio: string;
+    goals: string[];
+    pains: string[];
+  }[];
+  architecture?: {
+    intro?: string;
+    /** Mapa do site desenhado na página. */
+    sitemap?: SitemapNode[];
+    /** Ou uma imagem pronta do mapa/fluxo (aparece abaixo do mapa, se houver os dois). */
+    image?: string;
+  };
+  identity?: {
+    intro?: string;
+    colors: { name: string; hex: string }[];
+    /** family: nome da fonte no Google Fonts (é carregada só nesta página). */
+    fonts: { family: string; role: string; weights: number[] }[];
+    /** Cor dos botões e do foco dos campos. */
+    primary: string;
+    /** Cor do texto sobre a primária (padrão: branco). */
+    onPrimary?: string;
+    /** Arredondamento dos botões e campos, ex.: "8px" ou "999px". */
+    radius?: string;
+  };
+  prototypes?: {
+    intro?: string;
+    /** Link do protótipo navegável (Figma, Adobe XD...). */
+    link?: string;
+    images: { src: string; caption: string; mobile?: boolean }[];
+  };
 };
 
 export type CaseStudy = {
@@ -67,9 +117,18 @@ export type CaseStudy = {
   platforms: string[];
   stack: string[];
   overview: string;
-  challenge: { intro: string; problems: { title: string; text: string; image?: string }[] };
+  challenge: {
+    intro: string;
+    problems: { title: string; text: string; image?: string }[];
+  };
   process: { title: string; text: string }[];
-  solutions: { title: string; text: string; before?: string; after?: string; mobile?: boolean }[];
+  solutions: {
+    title: string;
+    text: string;
+    before?: string;
+    after?: string;
+    mobile?: boolean;
+  }[];
   gallery: { src: string; caption: string }[];
   results: { value: string; label: string }[];
   extras: string[];
@@ -89,13 +148,18 @@ export const profile = {
     "Vamos criar algo incrível juntos?",
   ],
   /** Frase curta do topo. */
-  intro: "Gosto de projetos que trazem mudança e inovação. Desenho a experiência e acompanho até o código.",
+  intro:
+    "Gosto de projetos que trazem mudança e inovação. Desenho a experiência e acompanho até o código.",
   photo: "/foto-polaroid.webp", // em public/, de preferência com fundo transparente (vazio = a seção Sobre fica só com o texto)
   email: "", // [EDITAR] ex.: "contato@seudominio.com" (vazio = não aparece)
   whatsapp: "", // [EDITAR] só números com DDI e DDD, ex.: "5585999999999" (vazio = não aparece)
   resumeUrl: "", // [EDITAR] link para o currículo em PDF (vazio = botão escondido)
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/biancatex/", icon: "linkedin" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/biancatex/",
+      icon: "linkedin",
+    },
     // { label: "GitHub", href: "https://github.com/seu-usuario", icon: "github" }, // [EDITAR]
   ] satisfies SocialLink[],
 };
@@ -112,7 +176,11 @@ export const services: Service[] = [
     icon: "ux",
     title: "UI/UX",
     text: "Pesquisa, fluxos e telas navegáveis, desenhadas para quem vai usar.",
-    items: ["Pesquisa de usuário", "Arquitetura da informação", "Protótipos navegáveis"],
+    items: [
+      "Pesquisa de usuário",
+      "Arquitetura da informação",
+      "Protótipos navegáveis",
+    ],
   },
   {
     icon: "web",
@@ -145,7 +213,7 @@ export const experiences: Experience[] = [
     featured: true,
     location: "",
     description: "",
-    highlights: [ ],
+    highlights: [],
   },
   {
     role: "Web Designer",
@@ -187,8 +255,18 @@ export const experiences: Experience[] = [
 ];
 
 export const education: Education[] = [
-  { degree: "Pós-graduação", course: "Experiência do Usuário (UX)", institution: "Anhanguera", period: "2024" },
-  { degree: "Graduação", course: "Sistemas para Internet", institution: "UniGrande", period: "2023" },
+  {
+    degree: "Pós-graduação",
+    course: "Experiência do Usuário (UX)",
+    institution: "Anhanguera",
+    period: "2024",
+  },
+  {
+    degree: "Graduação",
+    course: "Sistemas para Internet",
+    institution: "UniGrande",
+    period: "2023",
+  },
 ];
 
 // [EDITAR] nomes lidos do modelo em baixa resolução: confira a grafia
@@ -209,10 +287,117 @@ export const certifications = [
   "Design Thinking",
 ];
 
+/**
+ * [EDITAR] EXEMPLO do padrão de página, montado para você ver o layout.
+ * O mapa do site saiu do menu que aparece na capa; as cores foram tiradas da capa a olho;
+ * o processo, a persona e as fontes são textos de exemplo e precisam ser trocados pelos reais.
+ * Para usar em outro projeto, copie este bloco e passe-o como último argumento de independente(...).
+ */
+const pollinaDetails: ProjectDetails = {
+  client: "Pollina Participações",
+  role: "Web Designer",
+  year: "", // [EDITAR]
+  tools: ["Figma"],
+  process: [
+    {
+      title: "Imersão",
+      text: "Conversa com o cliente para entender o negócio, o público e o que não funcionava no site antigo.",
+    },
+    {
+      title: "Pesquisa",
+      text: "Análise de sites de imobiliárias e de como as pessoas procuram imóveis na internet.",
+    },
+    {
+      title: "Arquitetura",
+      text: "Organização das páginas e do caminho até o contato com um corretor.",
+    },
+    {
+      title: "Wireframes",
+      text: "Estrutura das telas em baixa fidelidade, validada com o cliente antes do visual.",
+    },
+    {
+      title: "Interface",
+      text: "Design das telas em alta fidelidade, seguindo a identidade da marca.",
+    },
+    {
+      title: "Protótipo",
+      text: "Protótipo navegável para testar o fluxo e apresentar ao cliente.",
+    },
+  ],
+  personas: [
+    {
+      name: "Carla Mendes",
+      info: "38 anos · Professora, casada, dois filhos",
+      quote: "Quero ver fotos boas e saber o preço antes de ligar para alguém.",
+      bio: "Procura uma casa maior para a família. Pesquisa pelo celular à noite e só entra em contato quando o imóvel parece valer a visita.",
+      goals: [
+        "Comparar imóveis com calma",
+        "Ver fotos, planta e localização",
+        "Falar com um corretor pelo WhatsApp",
+      ],
+      pains: [
+        "Sites lentos e confusos",
+        "Anúncios sem preço ou sem fotos",
+        "Formulários longos",
+      ],
+    },
+  ],
+  architecture: {
+    intro: "Menos páginas e um caminho curto até o contato.",
+    sitemap: [
+      {
+        label: "Início",
+        children: [{ label: "Destaques" }, { label: "Lançamentos" }],
+      },
+      { label: "Sobre" },
+      {
+        label: "Propriedades",
+        children: [
+          { label: "Lista de imóveis" },
+          { label: "Página do imóvel" },
+        ],
+      },
+      {
+        label: "Contato",
+        children: [{ label: "Formulário" }, { label: "WhatsApp" }],
+      },
+    ],
+  },
+  identity: {
+    intro:
+      "Verde da marca com um fundo escuro, passando segurança e sofisticação.",
+    colors: [
+      { name: "Verde Pollina", hex: "#5BA846" },
+      { name: "Verde escuro", hex: "#1C2F2B" },
+      { name: "Cinza", hex: "#6B7280" },
+      { name: "Branco", hex: "#FFFFFF" },
+    ],
+    fonts: [
+      { family: "Montserrat", role: "Títulos", weights: [700] },
+      { family: "Open Sans", role: "Textos", weights: [400, 600] },
+    ],
+    primary: "#5BA846",
+    radius: "6px",
+  },
+  prototypes: {
+    intro: "Telas principais do site, no computador e no celular.",
+    images: [
+      { src: "/projetos/pollina/pollina-capa.png", caption: "Página inicial" },
+    ],
+  },
+};
+
 /** Cria um trabalho independente. A página dele fica em /projetos/<slug>. */
-const independente = (slug: string, title: string, tags: string[], cover?: string): Project => ({
+const independente = (
+  slug: string,
+  title: string,
+  tags: string[],
+  cover?: string,
+  details?: ProjectDetails,
+): Project => ({
   slug,
   cover,
+  details,
   title,
   summary: "", // [EDITAR] uma frase sobre o projeto (aparece no card e no topo da página)
   description: "", // [EDITAR] o que foi feito, para quem e o resultado (aparece na página)
@@ -225,7 +410,8 @@ export const projects: Project[] = [
   {
     slug: "instituto-aprender",
     title: "Instituto Aprender",
-    summary: "Redesign do site, do portal do aluno e do painel de uma escola de cursos online e presenciais.",
+    summary:
+      "Redesign do site, do portal do aluno e do painel de uma escola de cursos online e presenciais.",
     description:
       "Redesign completo da vitrine de cursos, do checkout, do portal do aluno e do painel administrativo, do protótipo ao código em produção.",
     tags: ["UX/UI", "Redesign", "Design system", "Front-end"],
@@ -233,8 +419,29 @@ export const projects: Project[] = [
     cover: "/projetos/aprender/depois-cursos.jpg",
     caseStudy: aprender,
   },
-  independente("pollina", "Pollina", ["Redesign de site"], "/projetos/pollina/pollina-capa.png"),
-  independente("unigrande", "UniGrande", ["Redesign de site"], "/projetos/unigrande/capa-unigrande.png"),
-  independente("castin", "Castin", ["Redesign de site"], "/projetos/castin/capa-castin.png"),
-  independente("proterede", "Proterede", ["Redesign de site"], "/projetos/proterede/proterede-capa.png"),
+  independente(
+    "pollina",
+    "Pollina",
+    ["Redesign de site"],
+    "/projetos/pollina/pollina-capa.png",
+    pollinaDetails,
+  ),
+  independente(
+    "unigrande",
+    "UniGrande",
+    ["Redesign de site"],
+    "/projetos/unigrande/capa-unigrande.png",
+  ),
+  independente(
+    "castin",
+    "Castin",
+    ["Redesign de site"],
+    "/projetos/castin/capa-castin.png",
+  ),
+  independente(
+    "proterede",
+    "Proterede",
+    ["Redesign de site"],
+    "/projetos/proterede/proterede-capa.png",
+  ),
 ];

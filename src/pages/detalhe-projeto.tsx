@@ -3,6 +3,11 @@ import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 
 import { CaseStudyView } from "@/components/case-study/case-study-view";
 import { LogoMark } from "@/components/logo";
+import {
+  ProjectMeta,
+  ProjectSectionNav,
+  ProjectSections,
+} from "@/components/project-details/project-sections";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/profile";
@@ -81,6 +86,8 @@ export default function DetalheProjeto() {
               )}
             </div>
           )}
+          {project.details && <ProjectSectionNav details={project.details} />}
+          {project.details && <ProjectMeta details={project.details} />}
         </Reveal>
 
         <Reveal delay={150} className="mt-12">
@@ -139,6 +146,10 @@ export default function DetalheProjeto() {
           </div>
         )}
       </section>
+
+      {project.details && (
+        <ProjectSections details={project.details} title={project.title} />
+      )}
 
       {next && next !== project && (
         <Link
